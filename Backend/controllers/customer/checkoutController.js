@@ -15,6 +15,7 @@ export const checkoutController = (req, res) => {
   } = req.body;
 
   const newOrder = new Order({
+    customerId: req.user.id,
     fullName: fullName,
     email: email,
     phone: phone,

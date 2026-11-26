@@ -4,17 +4,18 @@ import express from "express";
 import {
   productController,
   editProductController,
-  deleteProductController
+  deleteProductController,
    viewProductController
 } from "../../controllers/admin/productController.js";
+import { authenticate, authorize } from "../../middleware/auth.js";
 
 const router = express.Router();
 
-router.post("/AddProduct", productController);
+router.post("/AddProduct", authenticate, authorize("admin"), productController);
 
-router.post("/edit", editProductController);
+router.post("/edit", authenticate, authorize("admin"), editProductController);
 
-router.delete("/", deleteProductController);
+router.delete("/", authenticate, authorize("admin"), deleteProductController);
 
 router.get("/Products", viewProductController);
 

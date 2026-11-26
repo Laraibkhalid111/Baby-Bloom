@@ -27,7 +27,9 @@ export const addDelivery = (req, res) => {
 
 // VIEW ALL DELIVERIES
 export const getDeliveries = (req, res) => {
-  Delivery.find()
+  const query = req.user.role === "rider" ? { riderId: req.user.id } : {};
+
+  Delivery.find(query)
     .then((deliveries) => res.status(200).send(deliveries))
     .catch((error) => res.status(500).send("Error getting deliveries: " + error));
 };
@@ -38,7 +40,17 @@ export const getDeliveryById = (req, res) => {
   const { id } = req.params;
 
   Delivery.findById(id)
-    .then((delivery) => res.status(200).send(delivery))
+    .then((delivery) => {
+      if (!delivery) {
+        return res.status(404).send("Delivery not found");
+      }
+
+      if (req.user.role === "rider" && String(delivery.riderId) !== req.user.id) {
+        return res.status(403).send("Access denied");
+      }
+
+      res.status(200).send(delivery);
+    })
     .catch((error) => res.status(500).send("Error getting delivery: " + error));
 };
 
@@ -47,14 +59,25 @@ export const getDeliveryById = (req, res) => {
 export const updateDelivery = (req, res) => {
   const { id } = req.params;
 
-  Delivery.findOneAndUpdate(
-    { _id: id },
-    req.body,
-    { runValidators: true }
-  )
+  Delivery.findById(id)
     .then((delivery) => {
       if (!delivery) {
         return res.status(404).send("Delivery not found");
+      }
+
+      if (String(delivery.riderId) !== req.user.id) {
+        return res.status(403).send("Access denied");
+      }
+
+      return Delivery.findOneAndUpdate(
+        { _id: id, riderId: req.user.id },
+        req.body,
+        { runValidators: true }
+      );
+    })
+    .then((delivery) => {
+      if (!delivery) {
+        return;
       }
 
       res.status(200).send("Delivery updated successfully");

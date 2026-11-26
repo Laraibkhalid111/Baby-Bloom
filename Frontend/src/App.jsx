@@ -1,232 +1,80 @@
-
-import bundle from './assets/bundle.png'
-import Brush from './assets/Brush.png'
 import bloom from './assets/bloom.png'
 import { Link } from 'react-router-dom'
-import { useEffect, useState } from "react";
-import { getProducts } from "./api";
+import { useEffect, useState } from 'react'
+import { getProducts } from './api'
 
 export function Navbar() {
-  function App() {
-
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    getProducts()
-      .then((res) => setProducts(res.data))
-      .catch((error) => console.log(error));
-  }, []);
-
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid px-5 px-lg-5">
-        <Link className="navbar-brand text-primary fs-4 fw-semibold" to="/">
-          Baby Bloom
-        </Link>
+        <Link className="navbar-brand text-primary fs-4 fw-semibold" to="/">Baby Bloom</Link>
         <div className="navbar-collapse" id="navbarText">
           <ul className="navbar-nav ms-auto mb-2 mb-lg-0 me-lg-4">
-            <li className="nav-item">
-              <Link className="nav-link" to="/admin">Admin</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/customer">Customer</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/delivery">Rider</Link>
-            </li>
+            <li className="nav-item"><Link className="nav-link" to="/admin">Admin</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/customer">Customer</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/delivery">Rider</Link></li>
           </ul>
-          <span className="navbar-text">
-            <Link className="btn btn-primary px-4 py-2" to="/customer/checkout">Buy Now</Link>
-          </span>
+          <span className="navbar-text"><Link className="btn btn-primary px-4 py-2" to="/customer/checkout">Buy Now</Link></span>
         </div>
       </div>
     </nav>
   )
 }
 
- function App () {
-    return (
-        <>
-        <Navbar />
-
-
-<div className="mx-3 my-4">
-  <img src={bloom} className="d-block w-100" alt="Baby Bloom hero" />
-</div>
-  <div className="container my-5">
-  <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-
-    {/* Product  */}
-   {products.map((product) => (
-  <div className="col" key={product._id}>
-    <div className="card h-100">
-
-      <img
-        src={product.pimage}
-        className="card-img-top"
-        alt={product.pname}
-        style={{ height: "280px", objectFit: "cover" }}
-      />
-
-      <div className="card-body">
-
-        <h5 className="card-title">
-          {product.pname}
-        </h5>
-
-        <p className="card-text">
-          {product.pdescription}
-        </p>
-
-        <p>Rs. {product.pprice}</p>
-
-        <button className="btn btn-primary">
-          Add to Cart
-        </button>
-
-      </div>
-    </div>
-  </div>
-))}
-
-   
-  </div>
-</div>
- <div className="container my-5">
-  <div className="row g-4">
-
-    {/* Bundle Pack - Wider */}
-    <div className="col-lg-8">
+function ProductCard({ product, size }) {
+  return (
+    <div className={`col-12 col-lg-${size}`}>
       <div className="card h-100">
-        <img
-          src={bundle}
-          className="card-img-top"
-          alt="Baby Care Bundle"
-          style={{ height: '320px', objectFit: 'cover' }}
-        />
-
+        <img src={product.pimage} className="card-img-top" alt={product.pname} style={{ height: '280px', objectFit: 'cover' }} />
         <div className="card-body">
-          <h3 className="card-title">Baby Care Bundle</h3>
-
-          <p className="card-text">
-            Everything your little one needs in one complete care bundle.
-          </p>
-
-          <button className="btn btn-primary">
-            Shop Bundle
-          </button>
+          <h5 className="card-title">{product.pname}</h5>
+          <p className="card-text">{product.pdescription}</p>
+          <p>Rs. {product.pprice}</p>
+          <button className="btn btn-primary">Add to Cart</button>
         </div>
       </div>
     </div>
-
-    {/* Smaller Card */}
-    <div className="col-lg-4">
-      <div className="card h-100">
-        <img
-          src={Brush}
-          className="card-img-top"
-          alt="Baby Gift Pack"
-          style={{ height: '320px', objectFit: 'cover' }}
-        />
-
-        <div className="card-body">
-          <h4 className="card-title">Bloom Brush</h4>
-
-          <p className="card-text">
-            A sweet little gift for newborns and new parents.
-          </p>
-
-          <button className="btn btn-primary">
-            Explore
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-<footer className="bg-light text-white mt-5">
-  <div className="container py-5">
-    <div className="row">
-
-      {/* Brand */}
-      <div className="col-lg-4 col-md-6 mb-4">
-        <h4 className="text-primary">Baby Bloom</h4>
-        <p className="text-secondary">
-          Gentle care for your little ones. Discover products
-          made for happy, healthy beginnings.
-        </p>
-      </div>
-
-      {/* Quick Links */}
-      <div className="text-primary col-lg-2 col-md-6 mb-4">
-        <h5>Quick Links</h5>
-
-        <ul className="list-unstyled">
-          <li className="mb-2">
-            <Link to="#" className="text-dark text-decoration-none">
-              Home
-            </Link>
-          </li>
-
-          <li className="mb-2">
-            <Link to="#" className="text-dark text-decoration-none">
-              Products
-            </Link>
-          </li>
-
-          <li className="mb-2">
-            <Link to="#" className="text-dark text-decoration-none">
-              Baby Tips
-            </Link>
-          </li>
-
-          <li>
-            <Link to="#" className="text-dark text-decoration-none">
-              About Us
-            </Link>
-          </li>
-        </ul>
-      </div>
-
-      {/* Customer Care */}
-      <div className="text-primary col-lg-3 col-md-6 mb-4">
-        <h5>Customer Care</h5>
-
-        <ul className="list-unstyled text-dark">
-          <li className="mb-2">Contact Us</li>
-          <li className="mb-2">Shipping & Delivery</li>
-          <li className="mb-2">Returns & Exchanges</li>
-          <li>FAQs</li>
-        </ul>
-      </div>
-
-      {/* Contact */}
-      <div className=" text-primary col-lg-3 col-md-6 mb-4">
-        <h5>Get in Touch</h5>
-
-        <p className="mb-2 text-dark">Email: hello@babybloom.com</p>
-        
-
-      </div>
-
-    </div>
-
-    <hr className="border-secondary" />
-
-    <div className="text-center">
-      <p className="mb-0 text-secondary">
-        © 2026 Baby Bloom. All rights reserved.
-      </p>
-    </div>
-
-  </div>
-</footer>
-        </>
-    );
-    
- }
+  )
 }
-  export default App;
+
+function App() {
+  const [products, setProducts] = useState([])
+
+  useEffect(() => {
+    getProducts()
+      .then((response) => setProducts(response.data))
+      .catch((error) => console.error('Unable to load products:', error))
+  }, [])
+
+  return (
+    <>
+      <Navbar />
+      <div className="mx-3 my-4"><img src={bloom} className="d-block w-100" alt="Baby Bloom hero" /></div>
+      <div className="container my-5">
+        <div className="row g-4">
+          {products.map((product, index) => (
+            <ProductCard
+              key={product._id}
+              product={product}
+              size={index < 4 ? 3 : index === 4 ? 8 : index === 5 ? 4 : 3}
+            />
+          ))}
+        </div>
+      </div>
+      <footer className="bg-light text-white mt-5">
+        <div className="container py-5">
+          <div className="row">
+            <div className="col-lg-4 col-md-6 mb-4"><h4 className="text-primary">Baby Bloom</h4><p className="text-secondary">Gentle care for your little ones. Discover products made for happy, healthy beginnings.</p></div>
+            <div className="text-primary col-lg-2 col-md-6 mb-4"><h5>Quick Links</h5><ul className="list-unstyled"><li className="mb-2"><Link to="#" className="text-dark text-decoration-none">Home</Link></li><li className="mb-2"><Link to="#" className="text-dark text-decoration-none">Products</Link></li><li className="mb-2"><Link to="#" className="text-dark text-decoration-none">Baby Tips</Link></li><li><Link to="#" className="text-dark text-decoration-none">About Us</Link></li></ul></div>
+            <div className="text-primary col-lg-3 col-md-6 mb-4"><h5>Customer Care</h5><ul className="list-unstyled text-dark"><li className="mb-2">Contact Us</li><li className="mb-2">Shipping &amp; Delivery</li><li className="mb-2">Returns &amp; Exchanges</li><li>FAQs</li></ul></div>
+            <div className="text-primary col-lg-3 col-md-6 mb-4"><h5>Get in Touch</h5><p className="mb-2 text-dark">Email: hello@babybloom.com</p></div>
+          </div>
+          <hr className="border-secondary" />
+          <div className="text-center"><p className="mb-0 text-secondary">© 2026 Baby Bloom. All rights reserved.</p></div>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+export default App

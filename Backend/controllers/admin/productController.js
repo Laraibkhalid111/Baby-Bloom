@@ -8,7 +8,8 @@ export const productController = (req, res) => {
     productCategory,
     productDescription,
     productPrice,
-    productStock
+    productStock,
+    pimage
   } = req.body;
 
   const newProduct = new Product({
@@ -16,7 +17,8 @@ export const productController = (req, res) => {
     pcategory: productCategory,
     pdescription: productDescription,
     pprice: productPrice,
-    pstock: productStock
+    pstock: productStock,
+    pimage : pimage
   });
 
   newProduct.save()

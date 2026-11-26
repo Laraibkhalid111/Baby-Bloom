@@ -9,6 +9,7 @@ const productSchema = z.object({
   productDescription: z.string().trim().min(1, "Product description is required"),
   productPrice: z.number().min(0.01, "Price must be greater than zero"),
   productStock: z.number().int().min(0, "Stock must be a non-negative integer"),
+  productImage: z.any(),
 });
 
 function AddProduct() {
@@ -19,7 +20,17 @@ function AddProduct() {
   
      async function myFormSubmissionFunction(data) {
     console.log("Form submitted.", data);
-    await addProductAxiosFunction(data);
+    const image = data.productImage?.[0];
+    const pimage = image
+      ? await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(image);
+        })
+      : "";
+
+    await addProductAxiosFunction({ ...data, pimage });
   }
 
   return (

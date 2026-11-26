@@ -1,5 +1,5 @@
 
-import "dotenv/config";
+import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -7,18 +7,22 @@ import productRoutes from "./routes/admin/ProductRoutes.js";
 import userRoutes from "./routes/admin/user.js";
 import orderRoutes from "./routes/admin/orderRoutes.js";
 import deliveryRoutes from "./routes/deliveryRider/deliveryRoutes.js";
-  import contactRoutes from "./routes/customer/contactRoutes.js";
+import contactRoutes from "./routes/customer/contactRoutes.js";
+import checkoutRoutes from "./routes/customer/checkoutRoutes.js";
+
+dotenv.config();
 
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
 
 app.use("/", productRoutes);
 app.use("/", userRoutes);
 app.use("/", orderRoutes);
 app.use("/", deliveryRoutes);
 app.use("/", contactRoutes);
+app.use("/", checkoutRoutes);
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
