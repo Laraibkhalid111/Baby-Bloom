@@ -18,7 +18,8 @@ function Checkout() {
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(checkoutSchema) })
 
   async function onSubmit(data) {
-    await submitCheckout(data)
+    const response = await submitCheckout(data)
+    alert(response.data.message)
   }
 	return (
 		<div className="container py-5">

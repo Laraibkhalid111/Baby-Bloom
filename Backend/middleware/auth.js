@@ -1,7 +1,7 @@
 import { verifyAccessToken } from "../utils/tokens.js";
 
 export const authenticate = (req, res, next) => {
-  const [scheme, token] = (req.headers.authorization || "").split(" ");
+  const [scheme, token] = (req.headers.authorization || "").trim().split(/\s+/);
 
   if (scheme !== "Bearer" || !token) {
     return res.status(401).json({ message: "Token required" });
@@ -23,7 +23,7 @@ export const authenticate = (req, res, next) => {
 
 export const authorize = (...roles) => {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+    if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({ message: "Access denied" });
     }
 

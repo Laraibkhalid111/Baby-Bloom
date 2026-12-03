@@ -42,12 +42,13 @@ export async function deleteOrder(orderId) {
   return await axios.delete("http://localhost:3000/Orders/" + orderId, authConfig("adminAccessToken"));
 }
 
-
-// ADMIN - SIGNUP AND LOGIN
-
-export async function submitAdminSignup(data) {
-  return await axios.post("http://localhost:3000/AdminSignup", data);
+export async function getOrders() {
+  const tokenKey = localStorage.getItem("customerAccessToken") ? "customerAccessToken" : "adminAccessToken";
+  return await axios.get("http://localhost:3000/Orders", authConfig(tokenKey));
 }
+
+
+// ADMIN - LOGIN
 
 export async function submitAdminLogin(data) {
   const response = await axios.post("http://localhost:3000/AdminLogin", data);

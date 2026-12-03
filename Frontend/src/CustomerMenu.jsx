@@ -6,6 +6,9 @@ function CustomerMenu() {
       <Link className="nav-link text-primary" to="/customer/checkout">
         Checkout
       </Link>
+      <Link className="nav-link text-primary" to="/customer/orders">
+        Orders
+      </Link>
       <Link className="nav-link text-primary" to="/customer/review">
         Review
       </Link>

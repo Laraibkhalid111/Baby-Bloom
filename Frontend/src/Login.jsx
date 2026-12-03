@@ -1,21 +1,33 @@
 import { useForm } from 'react-hook-form'
+import { useState } from 'react'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { submitLogin } from './api.jsx'
+import { submitAdminLogin, submitLogin, submitRiderLogin } from './api.jsx'
 
 const loginSchema = z.object({
   email: z.string().trim().email('Enter a valid email address'),
   password: z.string().min(1, 'Password is required')
 })
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Navbar } from './App.jsx'
 
-function Login() {
+function Login({ role }) {
+  const navigate = useNavigate()
+  const [loginError, setLoginError] = useState('')
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(loginSchema) })
 
   async function onSubmit(data) {
-    await submitLogin(data)
+    setLoginError('')
+
+    try {
+      const login = role === 'admin' ? submitAdminLogin : role === 'rider' ? submitRiderLogin : submitLogin
+      const response = await login(data)
+      alert(response.data.message)
+      navigate(role === 'admin' ? '/admin' : role === 'rider' ? '/delivery' : '/customer')
+    } catch (error) {
+      setLoginError(error.response?.data?.message || 'Login failed. Check that the backend is running and your details are correct.')
+    }
   }
 	return (
 		<>
@@ -26,9 +38,10 @@ function Login() {
 					<div className="card border-0 shadow-sm">
 						<div className="card-body p-4 p-md-5">
 							<h1 className="h3 text-center text-primary mb-2">Baby Bloom</h1>
-							<p className="text-center text-muted mb-4">Welcome back</p>
+							{!role ? <><p className="text-center text-muted mb-4">Choose a login type</p><div className="d-grid gap-2"><Link className="btn btn-primary" to="/login/customer">Login as Customer</Link><Link className="btn btn-outline-primary" to="/login/admin">Login as Admin</Link><Link className="btn btn-outline-primary" to="/login/rider">Login as Delivery Rider</Link></div></> : <><p className="text-center text-muted mb-4">Login as {role}</p>
 
 							<form onSubmit={handleSubmit(onSubmit)}>
+								{loginError && <div className="alert alert-danger" role="alert">{loginError}</div>}
 								<div className="mb-3">
 									<label htmlFor="email" className="form-label fw-bold">
 										Email address
@@ -71,7 +84,7 @@ function Login() {
 										Sign up
 									</Link>
 								</p>
-							</form>
+							</form></>}
 						</div>
 					</div>
 				</div>

@@ -30,7 +30,8 @@ function AddProduct() {
         })
       : "";
 
-    await addProductAxiosFunction({ ...data, pimage });
+    const response = await addProductAxiosFunction({ ...data, pimage });
+    alert(response.data.message);
   }
 
   return (

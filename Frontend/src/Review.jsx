@@ -17,7 +17,8 @@ function Review() {
   })
 
   async function onSubmit(data) {
-     await submitReview(data)
+     const response = await submitReview(data)
+     alert(response.data.message)
    }
   return (
     <div className="container py-5">

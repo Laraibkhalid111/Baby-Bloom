@@ -17,7 +17,8 @@ function EditProduct() {
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(editProductSchema) })
 
   async function onSubmit(data) {
-    await editProductAxiosFunction(data)
+    const response = await editProductAxiosFunction(data)
+    alert(response.data.message)
   }
   return (
     <div className="container py-5">

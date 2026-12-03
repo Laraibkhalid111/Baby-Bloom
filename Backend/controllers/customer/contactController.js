@@ -18,7 +18,7 @@ export const addContact = (req, res) => {
   });
 
   newContact.save()
-    .then(() => res.status(201).send("Contact message added successfully"))
+    .then(() => res.status(201).json({ message: "Message sent successfully" }))
     .catch((error) => res.status(500).send("Error adding contact: " + error));
 };
 

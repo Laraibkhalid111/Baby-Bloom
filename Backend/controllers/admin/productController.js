@@ -22,7 +22,7 @@ export const productController = (req, res) => {
   });
 
   newProduct.save()
-    .then(() => res.status(201).send("Product added successfully"))
+    .then(() => res.status(201).json({ message: "Product added successfully" }))
     .catch((error) => res.status(500).send("Error adding product: " + error));
 };
 
@@ -63,7 +63,7 @@ export const editProductController = (req, res) => {
         return res.status(404).send("Product not found");
       }
 
-      res.status(200).send("Product updated successfully");
+      res.status(200).json({ message: "Product updated successfully" });
     })
     .catch((error) => res.status(500).send("Error updating product: " + error));
 };
@@ -79,7 +79,7 @@ export const deleteProductController = (req, res) => {
         return res.status(404).send("Product not found");
       }
 
-      res.status(200).send("Product deleted successfully");
+      res.status(200).json({ message: "Product deleted successfully" });
     })
     .catch((error) => res.status(500).send("Error deleting product: " + error));
 };

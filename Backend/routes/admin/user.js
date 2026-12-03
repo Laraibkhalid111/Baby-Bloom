@@ -8,10 +8,11 @@ import {
   customerLoginController,
   riderLoginController
 } from "../../controllers/admin/userController.js";
+import { authenticate, authorize } from "../../middleware/auth.js";
 
 const router = express.Router();
 
-router.post("/AdminSignup", adminSignupController);
+router.post("/AdminSignup", authenticate, authorize("admin"), adminSignupController);
 
 router.post("/AdminLogin", adminLoginController);
 

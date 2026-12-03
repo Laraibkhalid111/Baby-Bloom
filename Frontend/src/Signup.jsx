@@ -11,14 +11,17 @@ const signupSchema = z.object({
   confirmPassword: z.string().trim().min(1, 'Confirm password is required')
 }).refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords must match' })
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Navbar } from './App.jsx'
 
 function Signup() {
+  const navigate = useNavigate()
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(signupSchema) })
 
   async function onSubmit(data) {
-    await submitSignup(data)
+    const response = await submitSignup(data)
+    alert(response.data.message)
+    navigate('/login/customer')
   }
 	return (
 		<>
@@ -110,7 +113,7 @@ function Signup() {
 
 								<p className="text-center text-muted small mt-4 mb-0">
 									Already have an account?{' '}
-									<Link to="#login" className="text-decoration-none">
+										<Link to="/login/customer" className="text-decoration-none">
 										Login
 									</Link>
 								</p>

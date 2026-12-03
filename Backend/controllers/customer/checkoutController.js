@@ -11,7 +11,9 @@ export const checkoutController = (req, res) => {
     city,
     area,
     paymentMethod,
-    deliveryInstructions
+    deliveryInstructions,
+    items,
+    totalAmount
   } = req.body;
 
   const newOrder = new Order({
@@ -23,11 +25,13 @@ export const checkoutController = (req, res) => {
     city: city,
     area: area,
     paymentMethod: paymentMethod,
-    deliveryInstructions: deliveryInstructions
+    deliveryInstructions: deliveryInstructions,
+    items: items || [],
+    totalAmount: totalAmount || 0
   });
 
   newOrder.save()
-    .then(() => res.status(201).send("Order placed successfully"))
+    .then(() => res.status(201).json({ message: "Purchase successful" }))
     .catch((error) =>
       res.status(500).send("Error placing order: " + error)
     );

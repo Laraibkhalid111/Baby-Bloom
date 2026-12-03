@@ -9,6 +9,7 @@ import orderRoutes from "./routes/admin/orderRoutes.js";
 import deliveryRoutes from "./routes/deliveryRider/deliveryRoutes.js";
 import contactRoutes from "./routes/customer/contactRoutes.js";
 import checkoutRoutes from "./routes/customer/checkoutRoutes.js";
+import reviewRoutes from "./routes/customer/reviewRoutes.js";
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.use("/", orderRoutes);
 app.use("/", deliveryRoutes);
 app.use("/", contactRoutes);
 app.use("/", checkoutRoutes);
+app.use("/", reviewRoutes);
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");

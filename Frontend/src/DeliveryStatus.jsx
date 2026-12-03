@@ -12,7 +12,8 @@ function DeliveryStatus() {
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(deliveryStatusSchema) })
 
   async function onSubmit(data) {
-    await submitDeliveryStatus(data)
+    const response = await submitDeliveryStatus(data)
+    alert(response.data.message)
   }
   return (
     <div className="container py-5">

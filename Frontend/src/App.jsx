@@ -1,18 +1,27 @@
-import bloom from './assets/bloom.png'
-import { Link } from 'react-router-dom'
+import landing from './assets/landing.png'
+import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getProducts } from './api'
 
 export function Navbar() {
+  const navigate = useNavigate()
+  const logout = () => {
+    localStorage.removeItem('customerAccessToken')
+    localStorage.removeItem('adminAccessToken')
+    localStorage.removeItem('riderAccessToken')
+    navigate('/')
+  }
+
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid px-5 px-lg-5">
         <Link className="navbar-brand text-primary fs-4 fw-semibold" to="/">Baby Bloom</Link>
         <div className="navbar-collapse" id="navbarText">
           <ul className="navbar-nav ms-auto mb-2 mb-lg-0 me-lg-4">
-            <li className="nav-item"><Link className="nav-link" to="/admin">Admin</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/customer">Customer</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/delivery">Rider</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/">Home</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/signup">Sign Up</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/login">Login</Link></li>
+            {(localStorage.getItem('customerAccessToken') || localStorage.getItem('adminAccessToken') || localStorage.getItem('riderAccessToken')) && <li className="nav-item"><button className="btn btn-link nav-link" onClick={logout}>Logout</button></li>}
           </ul>
           <span className="navbar-text"><Link className="btn btn-primary px-4 py-2" to="/customer/checkout">Buy Now</Link></span>
         </div>
@@ -49,7 +58,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <div className="mx-3 my-4"><img src={bloom} className="d-block w-100" alt="Baby Bloom hero" /></div>
+      <div className="mx-3 my-4"><img src={landing} className="d-block w-100" alt="Baby Bloom hero" /></div>
       <div className="container my-5">
         <div className="row g-4">
           {products.map((product, index) => (

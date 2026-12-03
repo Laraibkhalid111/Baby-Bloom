@@ -20,7 +20,7 @@ export const addDelivery = (req, res) => {
   });
 
   newDelivery.save()
-    .then(() => res.status(201).send("Delivery added successfully"))
+    .then(() => res.status(201).json({ message: "Delivery added successfully" }))
     .catch((error) => res.status(500).send("Error adding delivery: " + error));
 };
 
@@ -58,6 +58,7 @@ export const getDeliveryById = (req, res) => {
 // UPDATE DELIVERY
 export const updateDelivery = (req, res) => {
   const { id } = req.params;
+  const { deliveryStatus, deliveryNote } = req.body;
 
   Delivery.findById(id)
     .then((delivery) => {
@@ -71,7 +72,7 @@ export const updateDelivery = (req, res) => {
 
       return Delivery.findOneAndUpdate(
         { _id: id, riderId: req.user.id },
-        req.body,
+        { deliveryStatus, deliveryNote },
         { runValidators: true }
       );
     })
@@ -80,7 +81,7 @@ export const updateDelivery = (req, res) => {
         return;
       }
 
-      res.status(200).send("Delivery updated successfully");
+      res.status(200).json({ message: "Delivery status updated successfully" });
     })
     .catch((error) => res.status(500).send("Error updating delivery: " + error));
 };

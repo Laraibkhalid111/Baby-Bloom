@@ -1,6 +1,15 @@
 
 import Order from "../../models/admin/Order.js";
 
+// VIEW ORDERS FOR THE LOGGED-IN CUSTOMER OR ALL ORDERS FOR AN ADMIN
+export const getOrdersController = (req, res) => {
+  const query = req.user.role === "customer" ? { customerId: req.user.id } : {};
+
+  Order.find(query)
+    .then((orders) => res.status(200).json(orders))
+    .catch((error) => res.status(500).send("Error getting orders: " + error));
+};
+
 // UPDATE ORDER
 export const updateOrderController = (req, res) => {
   const {
@@ -19,7 +28,7 @@ export const updateOrderController = (req, res) => {
       order.riderId = riderId;
 
       order.save()
-        .then(() => res.status(200).send("Order updated successfully"))
+        .then(() => res.status(200).json({ message: "Order updated successfully" }))
         .catch((error) =>
           res.status(500).send("Error updating order: " + error)
         );

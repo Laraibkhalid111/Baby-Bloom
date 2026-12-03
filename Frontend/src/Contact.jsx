@@ -14,7 +14,8 @@ function Contact() {
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(contactSchema) })
 
   async function onSubmit(data) {
-    await submitContact(data)
+    const response = await submitContact(data)
+    alert(response.data.message)
   }
   return (
     <div className="container py-5">

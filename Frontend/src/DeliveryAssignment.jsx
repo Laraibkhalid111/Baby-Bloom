@@ -12,7 +12,8 @@ function DeliveryAssignment() {
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(deliveryAssignmentSchema) })
 
   async function onSubmit(data) {
-    await submitDeliveryAssignment(data)
+    const response = await submitDeliveryAssignment(data)
+    alert(response.data.message)
   }
   return (
     <div className="container py-5">

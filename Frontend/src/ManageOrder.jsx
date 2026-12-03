@@ -11,7 +11,8 @@ function ManageOrder() {
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(manageOrderSchema) })
 
   async function onSubmit(data) {
-    await submitManageOrder(data)
+    const response = await submitManageOrder(data)
+    alert(response.data.message)
   }
   return (
     <div

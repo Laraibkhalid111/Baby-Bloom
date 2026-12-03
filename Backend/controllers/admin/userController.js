@@ -11,21 +11,28 @@ export const adminSignupController = async (req, res) => {
     password
   } = req.body;
 
-  const passwordHash = await bcrypt.hash(password, 10);
+  try {
+    const existingAdmin = await User.findOne({ email, role: "admin" });
 
-  const newAdmin = new User({
-    fullName,
-    email,
-    phone,
-    password: passwordHash,
-    role: "admin"
-  });
+    if (existingAdmin) {
+      return res.status(409).json({ message: "An admin with this email already exists" });
+    }
 
-  newAdmin.save()
-    .then(() => res.status(201).send("Admin added successfully"))
-    .catch((error) =>
-      res.status(500).send("Error adding admin: " + error)
-    );
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const newAdmin = new User({
+      fullName,
+      email,
+      phone,
+      password: passwordHash,
+      role: "admin"
+    });
+
+    await newAdmin.save();
+    return res.status(201).json({ message: "Admin added successfully" });
+  } catch (error) {
+    return res.status(500).send("Error adding admin: " + error);
+  }
 };
 
 
@@ -57,7 +64,7 @@ export const customerSignupController = async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 10);
 
     await User.create({ fullName, email, phone, password: passwordHash, role: "customer" });
-    return res.status(201).send("Customer added successfully");
+    return res.status(201).json({ message: "Signup successful" });
   } catch (error) {
     return res.status(500).send("Error adding customer: " + error);
   }
