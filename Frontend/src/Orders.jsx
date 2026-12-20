@@ -5,7 +5,7 @@ function Orders() {
   const [orders, setOrders] = useState([])
 
   useEffect(() => {
-    getOrders().then((response) => setOrders(response.data)).catch((error) => console.error('Unable to load orders:', error))
+    getOrders('customerAccessToken').then((response) => setOrders(response.data)).catch((error) => console.error('Unable to load orders:', error))
   }, [])
 
   return <div className="container py-4">

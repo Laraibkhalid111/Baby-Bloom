@@ -10,7 +10,10 @@ import {
 import { authenticate, authorize } from "../../middleware/auth.js";
 
 const router = express.Router();
-
+//1. authenticate — token check karo.
+//2. authorize("admin") — check karo ke user admin hai.
+//3. productController — agar dono checks pass ho jayein toh product add karne wala code chalao.
+//Ab hum authenticate ke andar jayenge.
 router.post("/AddProduct", authenticate, authorize("admin"), productController);
 
 router.post("/edit", authenticate, authorize("admin"), editProductController);

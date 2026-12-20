@@ -14,6 +14,7 @@ import EditProduct from './EditProduct.jsx'
 import Login from './Login.jsx'
 import ManageOrder from './ManageOrder.jsx'
 import Review from './Review.jsx'
+import RiderSignup from './RiderSignup.jsx'
 import Signup from './Signup.jsx'
 import Orders from './Orders.jsx'
 
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
   { path: '/admin/add-product', element: <ProtectedRoute tokenKey="adminAccessToken" loginPath="/login/admin"><Admin form={<AddProduct />} /></ProtectedRoute> },
   { path: '/admin/edit-product', element: <ProtectedRoute tokenKey="adminAccessToken" loginPath="/login/admin"><Admin form={<EditProduct />} /></ProtectedRoute> },
   { path: '/admin/manage-order', element: <ProtectedRoute tokenKey="adminAccessToken" loginPath="/login/admin"><Admin form={<ManageOrder />} /></ProtectedRoute> },
+  { path: '/admin/create-rider', element: <ProtectedRoute tokenKey="adminAccessToken" loginPath="/login/admin"><Admin form={<RiderSignup />} /></ProtectedRoute> },
   { path: '/admin/products', element: <Navigate to="/admin/add-product" replace /> },
   { path: '/admin/orders', element: <Navigate to="/admin/manage-order" replace /> },
   { path: '/delivery', element: <ProtectedRoute tokenKey="riderAccessToken" loginPath="/login/rider"><Delivery /></ProtectedRoute> },

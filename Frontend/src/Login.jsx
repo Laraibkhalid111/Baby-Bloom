@@ -22,7 +22,7 @@ function Login({ role }) {
 
     try {
       const login = role === 'admin' ? submitAdminLogin : role === 'rider' ? submitRiderLogin : submitLogin
-      const response = await login(data)
+      const response = await login(data) // API functions call ( controll pass to api.jsx)
       alert(response.data.message)
       navigate(role === 'admin' ? '/admin' : role === 'rider' ? '/delivery' : '/customer')
     } catch (error) {

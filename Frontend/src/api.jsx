@@ -1,6 +1,8 @@
 
 import axios from "axios";
-
+// localStorage se admin ka token lena.
+//Us token ko Authorization header mein rakhna.
+//Bearer token ke saath bhejna.
 const authConfig = (tokenKey) => ({
   headers: {
     Authorization: `Bearer ${localStorage.getItem(tokenKey)}`
@@ -8,7 +10,9 @@ const authConfig = (tokenKey) => ({
 });
 
 // ADMIN - PRODUCT
-
+//Phir Add Product ke liye ye function call hota hai:
+//Yahan authConfig("adminAccessToken") token lekar request ke saath bhej raha hai.
+//Ab request backend par jayegi
 export async function addProductAxiosFunction(data) {
   return await axios.post("http://localhost:3000/AddProduct", data, authConfig("adminAccessToken"));
 }
@@ -38,22 +42,36 @@ export async function submitManageOrder(data) {
   return await axios.put("http://localhost:3000/Orders", data, authConfig("adminAccessToken"));
 }
 
+export async function submitRiderOrderStatus(data) {
+  return await axios.put("http://localhost:3000/Orders", data, authConfig("riderAccessToken"));
+}
+
 export async function deleteOrder(orderId) {
   return await axios.delete("http://localhost:3000/Orders/" + orderId, authConfig("adminAccessToken"));
 }
 
-export async function getOrders() {
-  const tokenKey = localStorage.getItem("customerAccessToken") ? "customerAccessToken" : "adminAccessToken";
-  return await axios.get("http://localhost:3000/Orders", authConfig(tokenKey));
+export async function getOrders(tokenKey) {
+  const selectedTokenKey = tokenKey || (localStorage.getItem("customerAccessToken") ? "customerAccessToken" : "adminAccessToken");
+  return await axios.get("http://localhost:3000/Orders", authConfig(selectedTokenKey));
 }
 
 
 // ADMIN - LOGIN
-
+// login sy api call hoky control ab yaha aye ga 
 export async function submitAdminLogin(data) {
+  //axios.post backend ko request send kry ga 
   const response = await axios.post("http://localhost:3000/AdminLogin", data);
   localStorage.setItem("adminAccessToken", response.data.accessToken);
+  //local storage save returned token 
   return response;
+}
+
+export async function submitRiderSignup(data) {
+  return await axios.post("http://localhost:3000/RiderSignup", data, authConfig("adminAccessToken"));
+}
+
+export async function getRiders() {
+  return await axios.get("http://localhost:3000/Riders", authConfig("adminAccessToken"));
 }
 
 

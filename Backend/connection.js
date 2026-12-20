@@ -17,7 +17,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "10mb" }));
-
+// e ProductRoutes.js ki routes ko Express app ke saath register karti hai.
 app.use("/", productRoutes);
 app.use("/", userRoutes);
 app.use("/", orderRoutes);

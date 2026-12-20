@@ -12,6 +12,9 @@ function AdminMenu() {
       <Link className="nav-link text-primary" to="/admin/manage-order">
         Manage Order
       </Link>
+      <Link className="nav-link text-primary" to="/admin/create-rider">
+        Create Rider
+      </Link>
     </div>
   )
 }
